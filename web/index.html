@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linkbox</title>
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header class="site-header">
+  <h1>Linkbox</h1>
+  <p class="count" id="count" aria-live="polite">0 links</p>
+</header>
+
+<main>
+  <section class="panel" aria-labelledby="add-heading">
+    <h2 id="add-heading">Add a link</h2>
+    <form id="add-form">
+      <div class="field">
+        <label for="url">URL</label>
+        <input id="url" name="url" type="url" required autocomplete="url" placeholder="https://example.com">
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="title">Title</label>
+          <input id="title" name="title" type="text" required maxlength="200" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="tag">Tag <span class="hint">optional</span></label>
+          <input id="tag" name="tag" type="text" maxlength="40" autocomplete="off" placeholder="reading">
+        </div>
+      </div>
+      <button type="submit">Add link</button>
+    </form>
+  </section>
+
+  <section class="panel" aria-labelledby="browse-heading">
+    <h2 id="browse-heading">Browse</h2>
+    <div class="filters">
+      <div class="field">
+        <label for="search">Search</label>
+        <input id="search" type="search" autocomplete="off" placeholder="Title or URL">
+      </div>
+      <div class="field">
+        <label for="tag-filter">Tag</label>
+        <input id="tag-filter" type="text" maxlength="40" autocomplete="off" placeholder="Exact tag">
+      </div>
+    </div>
+
+    <p class="error" id="error" role="alert" hidden></p>
+    <p class="status" id="status" aria-live="polite"></p>
+
+    <ul class="links" id="links"></ul>
+    <p class="empty" id="empty" hidden>No links yet. Add your first one above.</p>
+  </section>
+</main>
+
+<script src="/static/app.js" defer></script>
+</body>
+</html>
