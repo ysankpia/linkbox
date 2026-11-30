@@ -1,5 +1,5 @@
-linkbox
-linkbox.db
+/linkbox
+/linkbox.db
 linkbox.db-*
 dist/
 .DS_Store
