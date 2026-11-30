@@ -47,7 +47,7 @@ func New(store *link.Store, assets fs.FS) http.Handler {
 	mux.HandleFunc("POST /api/links", s.create)
 	mux.HandleFunc("GET /api/links/{id}", s.get)
 	mux.HandleFunc("DELETE /api/links/{id}", s.remove)
-	mux.Handle("GET /static/", http.StripPrefix("/static/", http.FileServerFS(assets)))
+	mux.Handle("GET /static/", http.StripPrefix("/static/", staticOnly(http.FileServerFS(assets))))
 	mux.HandleFunc("GET /{$}", s.home)
 
 	return securityHeaders(mux)
@@ -197,6 +197,18 @@ func pathID(w http.ResponseWriter, r *http.Request) (int64, bool) {
 		return 0, false
 	}
 	return id, true
+}
+
+// staticOnly keeps the asset routes from serving a directory index or the
+// page itself; those belong to GET /.
+func staticOnly(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path == "" || r.URL.Path == "index.html" || strings.HasSuffix(r.URL.Path, "/") {
+			http.NotFound(w, r)
+			return
+		}
+		next.ServeHTTP(w, r)
+	})
 }
 
 func securityHeaders(next http.Handler) http.Handler {

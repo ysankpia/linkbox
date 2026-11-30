@@ -279,6 +279,16 @@ func TestStaticAssetsAreServed(t *testing.T) {
 	}
 }
 
+func TestStaticDirectoryDoesNotServeTheIndex(t *testing.T) {
+	srv := newTestServer(t)
+
+	for _, path := range []string{"/static/", "/static/index.html"} {
+		if got := call(t, srv, http.MethodGet, path, ""); got.status != http.StatusNotFound {
+			t.Errorf("GET %s = %d, want 404", path, got.status)
+		}
+	}
+}
+
 func TestInvalidIDReturnsBadRequest(t *testing.T) {
 	srv := newTestServer(t)
 
