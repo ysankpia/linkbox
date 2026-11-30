@@ -1,4 +1,4 @@
-.PHONY: run build test fmt vet check
+.PHONY: run build test fmt vet check smoke
 
 run:
 	go run ./cmd/linkbox
@@ -25,3 +25,6 @@ check:
 	@go vet ./...
 	@go test -race ./...
 	@go build ./...
+
+smoke:
+	./scripts/smoke.sh

@@ -2,6 +2,8 @@
 
 A small bookmark manager in Go. One binary serves a JSON API and a no-build web UI, and keeps everything in a local SQLite file.
 
+![Linkbox screenshot](docs/screenshot.png)
+
 ## Features
 
 - Add, browse, search, filter, and delete bookmarks
@@ -44,7 +46,7 @@ List responses look like `{"items":[],"total":0,"limit":50,"offset":0}`. `limit`
 
 A link needs an `http` or `https` URL of at most 2048 characters and a title of at most 200 characters. Its tag is optional, lowercased, and at most 40 characters. Unknown JSON fields are rejected and request bodies are capped at 1 MB.
 
-Errors use `{"error":"message"}` with status 400, 404, 405, or 500.
+Errors from a handler use `{"error":"message"}`. Router-generated 404 and 405 responses use Go's plain-text bodies.
 
 ```sh
 curl -X POST localhost:8080/api/links \
@@ -56,6 +58,7 @@ curl -X POST localhost:8080/api/links \
 
 ```sh
 make check   # gofmt check, go vet, go test -race, go build
+make smoke   # build, start the real binary, exercise the HTTP API
 make run     # go run ./cmd/linkbox
 ```
 

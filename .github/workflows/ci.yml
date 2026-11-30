@@ -40,3 +40,6 @@ jobs:
 
       - name: Build
         run: go build ./...
+
+      - name: Smoke test
+        run: make smoke
